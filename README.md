@@ -55,6 +55,10 @@ A CPU profile is run during the duration of the test, and then converted to the 
 
 Yep. `GOOS=js GOARCH=wasm go run main.go` also works. If you want to actually see the application running in the browser, set the `WASM_HEADLESS` variable to `off` like so `WASM_HEADLESS=off GOOS=js GOARCH=wasm go run main.go`.
 
+### Can I test browser UI events ?
+
+Yep.  Some events depend on the browser tab being active.  To force activation of the application running in the browser, set the `WASM_BRINGTOFRONT` variable to `on`, like so `WASM_HEADLESS=off WASM_BRINGTOFRONT=on GOOS=js GOARCH=wasm go test ./...`.
+
 ### Can I use this inside Travis ?
 
 Sure.
